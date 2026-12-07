@@ -1,6 +1,6 @@
 (() => {
   const LINKS = {
-    history: "https://lshfn.github.io/navigation/history.html",
+    history: "https://lshfn.github.io/about/",
     cv: "https://docs.google.com/document/d/1kO6ovrtrkkETzK3V0-Ab_ArryLKiCU3VoRI5KAsO6fk/edit?usp=sharing",
     official: "https://lshfn.github.io/navigation/portfolio.html",
     teaching: "https://dariaivans.neocities.org/contact/contact",

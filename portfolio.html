@@ -5,7 +5,7 @@
 <link rel="icon" type="image/png" sizes="256x256" href="https://dariaivans.neocities.org/favicon/9692-256x256x32.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Bump this version whenever the published portfolio changes. -->
-<meta name="portfolio-version" content="20261128-text-controls">
+<meta name="portfolio-version" content="20261210-things-found">
 <script>
 // Check a fresh copy on entry, including restored browser tabs, to replace stale cached HTML.
 (() => {
@@ -193,7 +193,8 @@ body.map-layout-ready :is(.category,.subcategory,.project,.trail-set) { transiti
 .p-chronicle { left:1010px; top:206px; width:262px; font-size:18px !important; }
 .p-breakup { left:1146px; top:340px; width:204px; font-size:20px !important; }
 .p-jobless { left:312px; top:496px; width:205px; font-size:22px !important; }
-.p-templates { left:760px; top:670px; width:245px; font-size:22px !important; }
+.p-things-found { left:465px; top:677px; width:230px; font-size:22px !important; }
+.p-templates { left:905px; top:670px; width:245px; font-size:22px !important; }
 .p-altered { left:1573px; top:80px; width:220px; font-size:15px !important; }
 .p-public { left:1360px; top:180px; width:190px; font-size:15px !important; }
 .p-interview { left:1895px; top:172px; width:178px; font-size:15px !important; }
@@ -782,6 +783,7 @@ body * {
   <div class="project webfont p-chronicle" data-group="web-main" style="--text-delay:.34s" data-desc="An interactive map of the early Runet.">the Chronicle of the Runet<br>(from Eugene Gorny)</div>
   <div class="project webfont p-breakup rich-desc" data-group="web-main" style="--text-delay:.44s" data-desc="A webzine about love, breakups, and the disruptions of human relationships, explored through web design.">Break up Studies<br>(broshenka)<br>Webzine<br>2025<span class="desc-box">A webzine about love, breakups, and the disruptions of human relationships, explored through web design. <a data-media-gallery="breakup" data-media-start="0" href="https://dariaivans.neocities.org/portfolio_img/photo_2025-10-22%2015.52.20.jpeg" aria-haspopup="dialog">presentation</a></span></div>
   <div class="project webfont p-jobless rich-desc" data-group="web-main" style="--text-delay:.54s">Jobless Webzine<br>2025<span class="desc-box">A webzine about the precarities of being an artist. INC also published an <a href="https://networkcultures.org/ourcreativereset/2025/11/06/jobless-webzine/" target="_blank" rel="noopener noreferrer">article</a> about the project. <a class="jobless-exhibition-link" data-media-gallery="jobless" href="https://dariaivans.neocities.org/portfolio_img/20250919GZF_ALUKALA%20-10.jpg" aria-haspopup="dialog">exhibition views</a></span></div>
+  <div class="project webfont p-things-found" data-group="web-main" style="--text-delay:.72s" data-desc="A web-based 3D collection of objects found in circles of immigration.">things I've found<br>since we left Russia</div>
   <div class="project webfont p-templates rich-desc" data-group="web-main" style="--text-delay:.64s">templates-00s-10s<br>'Shablony'<br>2026<span class="desc-box">A project built around my handmade archive of Photoshop templates, made during the SFPC <a href="https://alexa4nn.github.io/archive-of-archives/" target="_blank" rel="noopener noreferrer">course</a> <em>Digital Decay and Afterlife</em>.</span></div>
   <div class="project allwords blue-reveal p-drawing" data-group="webtools" style="--text-delay:.28s" data-desc="A browser drawing playground with a choice of brushes and adjustable brush sizes.">drawing<br>cute</div>
   <div class="project allwords blue-reveal p-glitch" data-group="webtools" style="--text-delay:.36s" data-desc="A Telegram bot responding to disrupted communication in Russia by glitching uploaded files and mixing them with fragments of earlier uploads.">glitch tg<br>bot</div>
@@ -902,7 +904,8 @@ body * {
       { fromPoint:[1000,286], to:'.p-chronicle', shape:'square', color:'#27be37', targetGap:12 },
       { fromPoint:[1005,357], to:'.p-breakup',   shape:'square', color:'#a73cf4', targetGap:12 },
       { fromPoint:[596,503],  to:'.p-jobless',   shape:'square', color:'#27be37', targetGap:12 },
-      { fromPoint:[864,566],  to:'.p-templates', shape:'square', color:'#a73cf4', targetGap:12 }
+      { fromPoint:[994,517], to:'.p-templates', shape:'square', color:'#a73cf4', targetGap:12 },
+      { fromPoint:[710,543], to:'.p-things-found', shape:'square', color:'#a73cf4', targetGap:12 }
     ],
 
     'webtools': [
@@ -1327,6 +1330,7 @@ body * {
     ['.p-haunting', 'https://lshfn.github.io/hauntingonmeta/'],
     ['.p-glitch', 'https://github.com/Lshfn/glitch-telegram-bot'],
     ['.p-chronicle', 'https://lshfn.github.io/letrunet/'],
+    ['.p-things-found', 'https://lshfn.github.io/thingsifound/'],
     ['.p-templates', 'https://lshfn.github.io/shablony/'],
     ['.p-unfully', 'https://archive.fubar.space/194/2024-0087/daria-ivans_unfully-recovered'],
     ['.p-lecture', 'https://youtu.be/I_RWcYMjph0?si=gsC__Z1SCtT33ZKU'],

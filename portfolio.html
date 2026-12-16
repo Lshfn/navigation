@@ -4,10 +4,8 @@
 <meta charset="utf-8">
 <link rel="icon" type="image/png" sizes="256x256" href="https://dariaivans.neocities.org/favicon/9692-256x256x32.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Bump this version whenever the published portfolio changes. -->
-<meta name="portfolio-version" content="20261216-qq-project-link">
+<meta name="portfolio-version" content="20261216-remove-source-comments">
 <script>
-// Check a fresh copy on entry, including restored browser tabs, to replace stale cached HTML.
 (() => {
   if (!/^https?:$/.test(location.protocol)) return;
   const current = document.querySelector('meta[name="portfolio-version"]').content;
@@ -31,7 +29,7 @@
         target.searchParams.set('_fresh', Date.now().toString());
         location.replace(target.href);
       }
-    } catch { /* Keep the available page usable if the fresh copy cannot be reached. */ }
+    } catch { }
     finally { clearTimeout(timeout); checking = false; }
   }
   checkVersion();
@@ -122,7 +120,6 @@ body.map-layout-ready :is(.category,.subcategory,.project,.trail-set) { transiti
   overflow: visible !important;
 }
 
-/* here we go again */
 .project[data-desc]::after {
   content: attr(data-desc);
   position: absolute;
@@ -328,7 +325,6 @@ body.map-layout-ready :is(.category,.subcategory,.project,.trail-set) { transiti
 
 
 
-/* Pupupu */
 .project[data-desc]::after {
   left: 50%;
   top: auto;
@@ -399,7 +395,6 @@ body.map-layout-ready :is(.category,.subcategory,.project,.trail-set) { transiti
 }
 
 
-/* All captions in these groups retain the established pink project-description style. */
 :is(.project[data-group="video-main"],.project[data-group="virtual-main"],.project[data-group="mmos"])[data-desc]::after {
   min-width:155px; width:175px; max-width:175px;
   padding:13px 14px 14px; font-size:.86em; line-height:1.28; text-align:left;
@@ -505,7 +500,6 @@ body.map-layout-ready :is(.category,.subcategory,.project,.trail-set) { transiti
 }
 
 
-/* Exhibition photographs share the existing video window. */
 .project.rich-desc:focus-within { z-index:120; clip-path:none !important; overflow:visible !important; }
 .project.rich-desc:focus-within .desc-box { opacity:1; visibility:visible; pointer-events:auto; }
 #video-player-frame-wrap.exhibition-mode { aspect-ratio:auto; height:min(60vh,580px); background:transparent; }
@@ -744,7 +738,6 @@ html { transition: background-color .45s ease; }
   }
 }
 
-/* Rebuilt paths stay visible without restarting their reveal animation. */
 .trail-set.revealed.redrawn .trail-node {
   opacity: 1;
   animation: none;
@@ -843,7 +836,6 @@ body * {
   const stage = document.getElementById('stage');
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
-  // Each continent keeps its projects and connecting trails together as the map opens.
   const continentLayouts = [
     { id:'cat-web', groups:['web-main','webtools'], subs:['sub-webtools'], compact:[-60,-25], expanded:[-50,-35] },
     { id:'cat-perf', groups:['perf-main'], compact:[-70,65], expanded:[145,-15] },
@@ -1020,8 +1012,6 @@ body * {
       const el = typeof selector === 'string' ? document.querySelector(selector) : selector;
       if (!el) return null;
       let left=el.offsetLeft, top=el.offsetTop, width=el.offsetWidth, height=el.offsetHeight;
-      // Connect to visible lettering, rather than the empty margins of a wide label.
-      // Measure relative to its own box so continent movement cannot shift the path twice.
       const textGroups = ['webtools','perf-main','video-main','various-main','virtual-main','mmos'];
       if (el.classList.contains('project') && !el.classList.contains('p-dora') && textGroups.includes(el.dataset.group)) {
         const range = document.createRange();
@@ -1091,7 +1081,6 @@ body * {
     group = document.createElementNS(SVG_NS, 'g');
     group.id = 'trail-' + name;
     group.classList.add('trail-set');
-    // A late load/font redraw must preserve paths already revealed by a click.
     if (revealed.has(name)) group.classList.add('revealed', 'redrawn');
     svg.appendChild(group);
 
@@ -1116,12 +1105,10 @@ body * {
       const len = Math.hypot(dx, dy);
 
       const spacing = cfg.spacing ?? (cfg.shape === 'dot' ? 16 : 14);
-      // Never squeeze the minimum dot count into a shorter gap.
       const minimumGap = Math.max((cfg.size ?? 5) + 6, spacing * .75);
       let count = Math.min(Math.max(cfg.minNodes ?? 3, Math.round(len / spacing)),
         Math.max(1, Math.floor(len / minimumGap)));
 
-      // Uneven but repeatable gaps give these two clusters a less mechanical rhythm.
       const varied = name==='curatorial-main' || name==='virtual-main';
       const rhythm = [1,1.28,.9,1.5,1.08,.86];
       const makeGaps = () => Array.from({length:count}, (_,i) => varied ? rhythm[(i+globalIndex)%rhythm.length] : 1);
@@ -1621,7 +1608,6 @@ body * {
     exhibitionCounter.textContent = (exhibitionIndex + 1) + ' / ' + items.length;
     sourceLink.hidden = item.type === 'videos';
     sourceLink.href = item.original || item.src || '#';
-    // Preload the next photograph while viewing either a photo or a video.
     const next = items[(exhibitionIndex + 1) % items.length];
     if (next.type === 'image') { const image = new Image(); image.src = next.src; }
     if (item.type === 'image') {
@@ -1930,7 +1916,6 @@ body * {
   let dragOffsetX = 0;
   let dragOffsetY = 0;
 
-  // Paint the background once, across the viewport, without repeated map-sized gradients.
   const setBackgroundImage = value => {
     root.style.backgroundImage = value;
   };
@@ -1955,7 +1940,6 @@ body * {
   function mixRGB(a,b,t) {
     return a.slice(0,3).map((v,i) => Math.round(v+(b[i]-v)*t));
   }
-  // Switch between the original saturated colors; never tint toward black or white.
   const inkPalette = {
     pink:'#bf17c5', purple:'#a73cf4', blue:'#354cff',
     green:'#86c51b', grass:'#27be37', yellow:'#d4db1c', cyan:'#22b8b8'
@@ -1964,7 +1948,6 @@ body * {
     const bg = backgrounds[Math.floor(backgrounds.length/2)];
     const channels = bg.slice(0,3).map(v => v/255);
     const high = Math.max(...channels), low = Math.min(...channels), chroma = high-low;
-    // The original lettering stays unchanged on the neutral starting background.
     if (chroma<.08 && luminance(bg)>.7) return base;
     let hue = 0;
     if (chroma) {
@@ -2012,7 +1995,6 @@ body * {
       const base = selected ? '#c8d100' : project.classList.contains('blue-reveal') ? '#354cff' : '#bf17c5';
       project.style.setProperty('--project-color',adaptiveColor(base,backgroundsFor(project),4.5));
 
-      // Anchor side captions to the visible lettering, not the wider project hit area.
       const range = document.createRange();
       range.setStart(project,0);
       const caption = project.querySelector('.desc-box');

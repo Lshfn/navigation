@@ -342,7 +342,7 @@ body {
   text-align:center;
 }
 
-/* ---------------- content shown after square click ---------------- */
+
 
 .resources {
   position:absolute;
@@ -401,17 +401,14 @@ body {
   text-decoration:none;
 }
 
-/* Keep the sketch geometry fixed on small screens; the custom horizontal
-   slider is specifically meant to reveal the rest of the page. */
+
 @media (max-height: 700px) {
   .y-slider {
     height:calc(100vh - 90px);
   }
 }
 
-/* =============================================================
-   STUDENT PROJECT MAP — rebuilt from the user's sketch
-   ============================================================= */
+
 
 @font-face {
   font-family:"Linux Biolinum Regular";
@@ -440,13 +437,13 @@ body {
   overflow:hidden;
   background:#fff;
 
-  /* the upper page is scaled by 1.07; keep the map in the sketch's exact pixels */
+  
   transform:scale(0.9345794393);
   transform-origin:top left;
 }
 
 
-/* Left strip from the revised 1920×1080 sketch. */
+
 .map-sidebar {
   position:absolute;
   z-index:40;
@@ -515,7 +512,7 @@ body {
   visibility:visible;
 }
 
-/* Exact square boxes measured from the revised sketch. */
+
 .side-1 {
   left:58px;
   top:153px;
@@ -564,8 +561,7 @@ body {
   background-image:url("https://dariaivans.neocities.org/teaching/3486670k9mt4mja37.jpg");
 }
 
-/* Very small drift around the positions in the sketch.
-   The four vertical bands are separate, so the squares cannot collide. */
+
 @keyframes floatSquare1 {
   0%   { transform:translate(-4px,-5px) rotate(-.7deg); }
   38%  { transform:translate( 5px, 1px) rotate(.5deg); }
@@ -591,7 +587,7 @@ body {
   100% { transform:translate(-3px,-5px) rotate(-.3deg); }
 }
 
-/* ENG / RUS: exactly centered in the bottom area marked in the sketch. */
+
 .map-lang-toggle {
   position:absolute;
   left:0;
@@ -637,7 +633,7 @@ body {
   }
 }
 
-/* Exact transparent blob PNGs supplied by the user. */
+
 .blob-image {
   position:absolute;
   z-index:7;
@@ -647,8 +643,7 @@ body {
   user-select:none;
 }
 
-/* Native-size placement on the 1920×1080 project-map canvas.
-   These correspond to the positions in the user's sketch. */
+
 .blob-grey {
   left:324px;
   top:95px;
@@ -677,7 +672,7 @@ body {
   height:553px;
 }
 
-/* HTML labels */
+
 .project-label {
   position:absolute;
   z-index:15;
@@ -761,9 +756,9 @@ body {
   opacity:1;
 }
 
-/* exact-ish positions from the sketch */
 
-/* GREY */
+
+
 .lab-g1 { left:650px; top:228px; width:166px; }
 .lab-g2 { left:450px; top:392px; width:176px; }
 .lab-g3 { left:425px; top:294px; width:165px; }
@@ -779,7 +774,7 @@ body {
 .dot-g5 { left:834px; top:339px; }
 
 
-/* GREEN */
+
 .lab-gr1 { left:1021px; top:201px; width:100px; }
 .lab-gr2 { left:1151px; top:177px; width:105px; }
 .lab-gr3 { left:1112px; top:269px; width:135px; }
@@ -796,7 +791,7 @@ body {
 .dot-gr6 { left:1090px; top:423px; }
 .dot-gr7 { left:1101px; top:532px; }
 
-/* PINK */
+
 .lab-p1 { left:526px; top:626px; width:105px; }
 .lab-p2 { left:625px; top:661px; width:130px; }
 .lab-p3 { left:753px; top:734px; width:130px; }
@@ -805,7 +800,7 @@ body {
 .dot-p2 { left:713px; top:711px; }
 .dot-p3 { left:839px; top:741px; }
 
-/* RAINBOW */
+
 .lab-r1 { left:1195px; top:622px; width:110px; }
 .lab-r2 { left:1124px; top:701px; width:171px; }
 .lab-r3 { left:1280px; top:704px; width:138px; }
@@ -848,7 +843,7 @@ body {
 
 
 
-/* Language typography — exactly as requested */
+
 .student-projects-map[data-lang="ru"] .project-label {
   font-family:"Linux Biolinum Regular", sans-serif !important;
 }
@@ -858,7 +853,7 @@ body {
 }
 
 
-/* Student names on dot hover (when you send them later). */
+
 .student-projects-map[data-lang="ru"] .student-tooltip {
   font-family:"Linux Biolinum Italic", sans-serif;
   background:#dfff00;
@@ -869,7 +864,7 @@ body {
 }
 
 
-/* Student names shown when hovering a project dot. */
+
 .student-tooltip {
   white-space:pre-line;
   min-width:0;
@@ -884,8 +879,7 @@ body {
   text-align:left;
 }
 
-/* The first populated project has five names, so open its box sideways
-   instead of covering the other project text in the grey blob. */
+
 .dot-g2 .student-tooltip {
   left:auto;
   right:30px;
@@ -904,7 +898,7 @@ body {
 }
 
 
-/* Populated project hover cards */
+
 .dot-gr4 .student-tooltip,
 .dot-gr5 .student-tooltip {
   left:calc(100% + 18px);
@@ -926,7 +920,7 @@ body {
 }
 
 
-/* New-sketch additions: keep future hover cards away from crowded text. */
+
 .dot-g4 .student-tooltip,
 .dot-g5 .student-tooltip {
   left:calc(100% + 18px);
@@ -956,7 +950,7 @@ body {
 }
 
 
-/* Keep the long English Alice title inside the rainbow blob. */
+
 .student-projects-map[data-lang="en"] .lab-r8 {
   font-size:16px;
   line-height:17px;
@@ -964,7 +958,7 @@ body {
 }
 
 
-/* New populated hover cards */
+
 .dot-r1 .student-tooltip {
   left:auto;
   right:30px;
@@ -993,7 +987,7 @@ body {
 }
 
 
-/* Newly populated hover cards */
+
 .dot-r8 .student-tooltip {
   left:auto;
   right:30px;
@@ -1022,7 +1016,7 @@ body {
 }
 
 
-/* Additional populated hover cards */
+
 .dot-gr1 .student-tooltip,
 .dot-gr2 .student-tooltip,
 .dot-gr6 .student-tooltip,
@@ -1147,7 +1141,7 @@ body * {
     <button class="more-button" id="moreButton" type="button" aria-expanded="false" aria-controls="resources" title="show readings and links"></button>
   </div>
 
-  <!-- Add the final student-project URL to href when you send it. -->
+  
   <a class="projects" id="projectsLink" href="#student-projects" aria-label='Final group projects "Website as ..."'>
     <div class="projects-text">FINAL GROUP<br>PROJECTS<br>"WEBSITE AS ..."</div>
   </a>
